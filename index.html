@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermal Radiation Lab — 6th Grade Science Investigation</title>
+  <meta name="description" content="Interactive 6th grade science lesson exploring thermal radiation absorption and reflection using a shiny silver flask and a matte black flask. Includes Do Now, Main Lesson, Scientific Setup Worksheet, Temperature vs. Time Plot, and Exit Ticket." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2320262e'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%23ffb878'/%3E%3Crect x='25' y='38' width='14' height='12' rx='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to lesson content</a>
+
+  <!-- =====================================================================
+       Sticky Header & Stage Navigation
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M12 2v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 6.34 1.41-1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="M15.5 14a4.5 4.5 0 1 0-7 0c.65.65 1.1 1.42 1.28 2.25h4.44c.18-.83.63-1.6 1.28-2.25Z" />
+            </svg>
+          </div>
+          <div>
+            <p class="brand-title">Thermal Radiation Lab</p>
+            <p class="brand-sub">Grade 6 Science &middot; Heat Transfer Investigation</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="progress-chip" aria-live="polite" title="Lesson completion progress">
+            <span id="progress-label">0 / 5 complete</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm no-print" id="btn-reset-all" title="Reset saved student progress">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <nav class="stage-nav" role="tablist" aria-label="Lesson stages">
+        <button type="button" role="tab" id="tab-donow" class="tab-btn" aria-selected="true" aria-controls="panel-donow" data-stage="donow">
+          <span class="tab-num">1</span> Do Now
+        </button>
+        <button type="button" role="tab" id="tab-lesson" class="tab-btn" aria-selected="false" aria-controls="panel-lesson" data-stage="lesson">
+          <span class="tab-num">2</span> Main Lesson
+        </button>
+        <button type="button" role="tab" id="tab-worksheet" class="tab-btn" aria-selected="false" aria-controls="panel-worksheet" data-stage="worksheet">
+          <span class="tab-num">3</span> Setup Worksheet
+        </button>
+        <button type="button" role="tab" id="tab-plot" class="tab-btn" aria-selected="false" aria-controls="panel-plot" data-stage="plot">
+          <span class="tab-num">4</span> Temp vs. Time Plot
+        </button>
+        <button type="button" role="tab" id="tab-exit" class="tab-btn" aria-selected="false" aria-controls="panel-exit" data-stage="exit">
+          <span class="tab-num">5</span> Exit Ticket
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         STAGE 1: DO NOW
+         =================================================================== -->
+    <section id="panel-donow" class="stage-panel is-active" role="tabpanel" aria-labelledby="tab-donow">
+      <div class="hero-intro">
+        <div>
+          <div class="eyebrow">Stage 1 &middot; Do Now (3–5 min)</div>
+          <h1 class="page-title">Silver vs. Dark Flask: Which Heats Up Faster?</h1>
+          <p class="lead">
+            Two identical flasks sit the exact same distance from a filament heat bulb—one coated <strong>shiny silver</strong>, one painted <strong>matte black</strong>. Before looking at the thermometer results, think like a scientist and lock in your prediction!
+          </p>
+          <div class="objective-strip">
+            <span class="meta-pill accent">MS-PS3-3 / Energy Transfer</span>
+            <span class="meta-pill">Radiation &amp; Surface Color</span>
+            <span class="meta-pill">Time Reading: <span class="mono-num">02:01.66</span></span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="./assets/setup.jpg" alt="Experiment setup showing a shiny silver conical flask on the left, a clear incandescent light bulb in the center, and a dark matte black conical flask on the right, each with a rubber stopper and thermometer, plus a school stop-clock reading 02 minutes 01.66 seconds." />
+          <div class="hero-media-caption">
+            <span>Actual classroom lab setup</span>
+            <span class="clock-badge">02' 01" 66</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Warm-Up Prediction</div>
+        <h2 class="section-title" style="font-size:1.35rem;">Which flask will show the higher temperature after 2 minutes?</h2>
+        <p style="margin:0.2rem 0 0; color:var(--ink-secondary); font-size:0.92rem;">
+          Pick one hypothesis below and explain your thinking in 1–2 sentences. We will compare your prediction to the real thermometer photos in the Exit Ticket!
+        </p>
+
+        <div class="prediction-choices" role="radiogroup" aria-label="Prediction choices">
+          <button type="button" class="choice-card" data-predict="silver" id="predict-silver">
+            <span class="flask-swatch silver" aria-hidden="true"></span>
+            <span class="choice-title">Shiny Silver Flask</span>
+            <span class="choice-desc">I think the shiny metal surface will warm up the air inside faster.</span>
+          </button>
+          <button type="button" class="choice-card" data-predict="dark" id="predict-dark">
+            <span class="flask-swatch dark" aria-hidden="true"></span>
+            <span class="choice-title">Dark (Black) Flask</span>
+            <span class="choice-desc">I think the dark matte surface will absorb more heat and get hotter.</span>
+          </button>
+          <button type="button" class="choice-card" data-predict="same" id="predict-same">
+            <span class="flask-swatch same" aria-hidden="true"></span>
+            <span class="choice-title">Both the Same</span>
+            <span class="choice-desc">They are identical flasks equal distances from the bulb, so they will match.</span>
+          </button>
+        </div>
+
+        <div style="margin-top:0.75rem;">
+          <label class="field-label" for="donow-reason">Why did you make that prediction?</label>
+          <textarea id="donow-reason" class="text-area" placeholder="Example: On a sunny day, wearing a ___ shirt feels warmer because..."></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem; margin-top:0.95rem;">
+          <button type="button" class="btn btn-primary" id="btn-save-prediction">Lock In My Prediction</button>
+          <span id="prediction-status" style="font-size:0.86rem; color:var(--ink-muted); font-weight:500;"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Think About Everyday Life</div>
+        <h3 class="card-title">Where have you noticed surface color changing temperature?</h3>
+        <div class="grid-3" style="margin-top:0.85rem;">
+          <div class="realworld-card">
+            <div class="realworld-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+            <strong>Sunny-Day Clothing</strong>
+            <p>Why do athletes often wear white or light-colored jerseys in summer heat instead of black ones?</p>
+          </div>
+          <div class="realworld-card">
+            <div class="realworld-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <strong>Space Blankets</strong>
+            <p>Emergency foil blankets are bright silver so they reflect body heat radiation right back to the person.</p>
+          </div>
+          <div class="realworld-card">
+            <div class="realworld-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <strong>Solar Heating Panels</strong>
+            <p>Rooftop solar panels are dark matte black or deep blue to soak up as much radiant energy as possible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span style="font-size:0.84rem; color:var(--ink-muted);">Learning Target: Explain how surface color affects thermal radiation absorption.</span>
+        <button type="button" class="btn btn-dark" data-goto="lesson">Next: Main Lesson &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 2: MAIN LESSON
+         =================================================================== -->
+    <section id="panel-lesson" class="stage-panel" role="tabpanel" aria-labelledby="tab-lesson">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Stage 2 &middot; Main Lesson</div>
+          <h2 class="section-title">How Thermal Radiation Works in Our Lab</h2>
+          <p>Click the numbered pins on the real lab photo to explore every piece of equipment, then examine the thermometer readings.</p>
+        </div>
+        <span class="meta-pill accent">7 Apparatus Hotspots</span>
+      </div>
+
+      <!-- Interactive Apparatus Photo Explorer -->
+      <div class="hotspot-layout">
+        <div class="hotspot-stage" aria-label="Interactive lab setup diagram">
+          <img src="./assets/setup.jpg" alt="Annotated photo of the silver flask, central light bulb, dark black flask, orange stoppers, thermometers, lab jacks, and school stop-clock." />
+          <button type="button" class="hotspot-pin is-active" style="left:35.6%; top:55%;" data-pin="1" aria-label="Pin 1: Shiny Silver Flask">1</button>
+          <button type="button" class="hotspot-pin" style="left:52.2%; top:55%;" data-pin="2" aria-label="Pin 2: Filament Heat Bulb">2</button>
+          <button type="button" class="hotspot-pin" style="left:70.0%; top:55%;" data-pin="3" aria-label="Pin 3: Matte Black Flask">3</button>
+          <button type="button" class="hotspot-pin" style="left:35.5%; top:25.5%;" data-pin="4" aria-label="Pin 4: Rubber Stopper">4</button>
+          <button type="button" class="hotspot-pin" style="left:21%; top:78%;" data-pin="5" aria-label="Pin 5: Lab Jack">5</button>
+          <button type="button" class="hotspot-pin" style="left:70.7%; top:12%;" data-pin="6" aria-label="Pin 6: Thermometer">6</button>
+          <button type="button" class="hotspot-pin" style="left:53.5%; top:82.5%;" data-pin="7" aria-label="Pin 7: School Stop-Clock">7</button>
+        </div>
+
+        <aside class="hotspot-inspector" aria-live="polite">
+          <div class="hotspot-badge" id="pin-badge">Part 1 of 7 &middot; Independent Variable</div>
+          <h3 class="card-title" id="pin-title" style="font-size:1.2rem; margin:0;">Shiny Silver Conical Flask</h3>
+          <p id="pin-desc" style="margin:0; font-size:0.93rem; color:var(--ink-secondary);"></p>
+          <div class="callout info" style="padding:0.75rem 0.9rem;">
+            <span class="callout-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </span>
+            <span id="pin-science" style="font-size:0.84rem;"></span>
+          </div>
+          <div>
+            <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:0.4rem;">Jump to equipment</div>
+            <div class="hotspot-pills" id="hotspot-pills"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 3 Ways Heat Moves -->
+      <div class="card" style="margin-top:1.35rem;">
+        <div class="eyebrow">Key Science Concept</div>
+        <h3 class="card-title" style="font-size:1.22rem;">Why is heat reaching the flasks through the air?</h3>
+        <p style="margin:0 0 1rem; color:var(--ink-secondary); font-size:0.93rem;">
+          Thermal energy can travel in three ways. In this experiment, the flasks are <strong>not touching</strong> the hot bulb—they are heated sideways by <strong>thermal (infrared) radiation</strong>!
+        </p>
+        <div class="grid-3">
+          <div class="transfer-card">
+            <span class="transfer-tag">Conduction</span>
+            <strong>Direct Touch</strong>
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">Heat passes between particles touching each other, like a metal spoon warming up in hot soup.</p>
+          </div>
+          <div class="transfer-card">
+            <span class="transfer-tag">Convection</span>
+            <strong>Moving Fluids</strong>
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">Warm air or liquid rises while cool air sinks in currents. The orange stoppers trap air inside each flask!</p>
+          </div>
+          <div class="transfer-card is-focus">
+            <span class="transfer-tag">Radiation &middot; Today's Focus</span>
+            <strong>Invisible Energy Waves</strong>
+            <p style="margin:0; font-size:0.86rem; color:#6d2e08;">Infrared waves shoot outward from the glowing filament bulb in straight lines—even without needing air to carry them!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Absorption vs Reflection Diagram -->
+      <div class="card">
+        <div class="eyebrow">Inside the Experiment</div>
+        <h3 class="card-title" style="font-size:1.2rem;">Absorption vs. Reflection</h3>
+        <p style="margin:0 0 0.9rem; color:var(--ink-secondary); font-size:0.9rem;">
+          Both flasks receive the exact same amount of infrared waves from the bulb. Watch what happens when the waves hit each surface:
+        </p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 220" role="img" aria-label="Diagram showing infrared heat rays radiating equally from the center bulb: rays bounce off the shiny silver flask on the left while being absorbed into the matte black flask on the right.">
+            <!-- Tabletop -->
+            <rect x="0" y="186" width="760" height="34" fill="#e6dfd2" />
+            <line x1="0" y1="186" x2="760" y2="186" stroke="#c7beb0" stroke-width="2" />
+
+            <!-- Definitions -->
+            <defs>
+              <linearGradient id="diagSilver" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9fb0c0" />
+                <stop offset="40%" stop-color="#eef3f7" />
+                <stop offset="75%" stop-color="#b8c6d4" />
+                <stop offset="100%" stop-color="#7c8ea0" />
+              </linearGradient>
+              <linearGradient id="diagBlack" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#171b20" />
+                <stop offset="45%" stop-color="#363d46" />
+                <stop offset="100%" stop-color="#121519" />
+              </linearGradient>
+              <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe19e" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="#f29b44" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#f29b44" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Central Bulb Glow -->
+            <circle cx="380" cy="118" r="78" fill="url(#bulbGlow)" />
+            <!-- Bulb base -->
+            <rect x="364" y="160" width="32" height="26" rx="4" fill="#5e6770" />
+            <rect x="355" y="176" width="50" height="10" rx="2" fill="#2c6db2" />
+            <!-- Bulb glass -->
+            <circle cx="380" cy="118" r="32" fill="#fff7db" stroke="#d99b38" stroke-width="2.5" />
+            <path d="M366 146 L394 146 L390 160 L370 160 Z" fill="#fff2c2" stroke="#d99b38" stroke-width="2" />
+            <!-- Filament -->
+            <path d="M372 146 L372 122 Q376 112 380 122 Q384 112 388 122 L388 146" fill="none" stroke="#d96b27" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Incoming Rays Left (to Silver Flask) -->
+            <line x1="340" y1="98" x2="216" y2="98" stroke="#d96b27" stroke-width="3" class="ray-animate" />
+            <line x1="336" y1="120" x2="225" y2="120" stroke="#d96b27" stroke-width="3" class="ray-animate" />
+            <line x1="340" y1="142" x2="233" y2="142" stroke="#d96b27" stroke-width="3" class="ray-animate" />
+            <!-- Reflected Rays bouncing away from Silver -->
+            <path d="M214 98 L268 58" fill="none" stroke="#5d8ab8" stroke-width="2.6" stroke-dasharray="6 4" />
+            <polygon points="274,54 261,57 268,66" fill="#5d8ab8" />
+            <path d="M223 120 L272 162" fill="none" stroke="#5d8ab8" stroke-width="2.6" stroke-dasharray="6 4" />
+            <polygon points="278,167 272,155 264,163" fill="#5d8ab8" />
+
+            <!-- Incoming Rays Right (to Black Flask) -->
+            <line x1="420" y1="98" x2="544" y2="98" stroke="#d96b27" stroke-width="3" class="ray-animate" />
+            <line x1="424" y1="120" x2="535" y2="120" stroke="#d96b27" stroke-width="3" class="ray-animate" />
+            <line x1="420" y1="142" x2="527" y2="142" stroke="#d96b27" stroke-width="3" class="ray-animate" />
+            <!-- Absorbed arrows entering Black flask -->
+            <polygon points="550,98 538,92 538,104" fill="#d96b27" />
+            <polygon points="541,120 529,114 529,126" fill="#d96b27" />
+            <polygon points="533,142 521,136 521,148" fill="#d96b27" />
+
+            <!-- Silver Conical Flask -->
+            <path d="M148 56 L178 56 L180 86 L218 178 Q220 186 210 186 L116 186 Q106 186 108 178 L146 86 Z" fill="url(#diagSilver)" stroke="#687a8c" stroke-width="2" />
+            <rect x="144" y="42" width="38" height="17" rx="3" fill="#c76b48" />
+            <rect x="160" y="10" width="6" height="40" rx="2" fill="#ffffff" stroke="#8a96a3" stroke-width="1.2" />
+            <rect x="162" y="28" width="2" height="22" fill="#167ec4" />
+
+            <!-- Dark Black Conical Flask -->
+            <path d="M582 56 L612 56 L614 86 L652 178 Q654 186 644 186 L550 186 Q540 186 542 178 L580 86 Z" fill="url(#diagBlack)" stroke="#121519" stroke-width="2" />
+            <rect x="578" y="42" width="38" height="17" rx="3" fill="#c76b48" />
+            <rect x="594" y="10" width="6" height="40" rx="2" fill="#ffffff" stroke="#8a96a3" stroke-width="1.2" />
+            <rect x="596" y="17" width="2" height="33" fill="#167ec4" />
+
+            <!-- Tiny heat arrows inside black flask -->
+            <circle cx="585" cy="145" r="3" fill="#ff944d" opacity="0.9" />
+            <circle cx="608" cy="158" r="3" fill="#ff944d" opacity="0.9" />
+            <circle cx="595" cy="126" r="3" fill="#ff944d" opacity="0.85" />
+            <circle cx="572" cy="166" r="2.5" fill="#ff944d" opacity="0.8" />
+            <circle cx="622" cy="138" r="2.5" fill="#ff944d" opacity="0.8" />
+
+            <!-- Labels -->
+            <text x="163" y="208" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#1e2328">Silver: Reflects most heat</text>
+            <text x="380" y="208" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#a8480f">Radiant Heat Source</text>
+            <text x="597" y="208" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#1e2328">Black: Absorbs most heat</text>
+
+            <text x="242" y="45" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#4672a0">Reflected away</text>
+            <text x="482" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#b85113">Infrared absorbed</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Real Lab Thermometer Reading Practice & Reveal -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <div class="eyebrow">Real Lab Photo Evidence &middot; Stop-Clock: <span class="mono-num">02' 01" 66</span></div>
+            <h3 class="card-title" style="font-size:1.25rem; margin:0;">Practice Reading Both Thermometers!</h3>
+            <p style="margin:0.2rem 0 0; font-size:0.88rem; color:var(--ink-secondary);">Each small tick mark is <strong>1°C</strong>. Type the reading you see at the top of the blue liquid, then reveal the exact readings.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reveal-temps">Reveal Both Readings</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Silver Evidence -->
+          <div class="evidence-card">
+            <div class="evidence-photos">
+              <img src="./assets/silver-thermometer.jpg" alt="Thermometer inserted into the orange rubber stopper of the shiny silver flask showing blue liquid just below the 20 degree Celsius mark." />
+              <img src="./assets/silver-zoom.jpg" class="zoom-img" alt="Zoomed-in view of the silver flask thermometer scale between 10 and 30 degrees Celsius with the blue liquid at 19.5 degrees Celsius." />
+            </div>
+            <div class="evidence-body">
+              <div class="evidence-header">
+                <span class="flask-label"><span class="dot silver"></span> Silver Flask</span>
+                <span class="temp-readout is-hidden" id="reveal-silver">??.? °C</span>
+              </div>
+              <div class="read-check-row">
+                <label for="guess-silver" style="font-size:0.83rem; font-weight:600; color:var(--ink-secondary);">Your reading:</label>
+                <input id="guess-silver" type="number" step="0.5" min="10" max="35" class="text-input" placeholder="e.g. 19.5" />
+                <span style="font-size:0.84rem; color:var(--ink-muted);">°C</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-check-silver">Check</button>
+              </div>
+              <div id="silver-read-feedback" class="q-feedback"></div>
+            </div>
+          </div>
+
+          <!-- Black Evidence -->
+          <div class="evidence-card">
+            <div class="evidence-photos">
+              <img src="./assets/black-thermometer.jpg" alt="Thermometer inserted into the orange rubber stopper of the matte black flask showing blue liquid halfway between 20 and 30 degrees Celsius." />
+              <img src="./assets/black-zoom.jpg" class="zoom-img" alt="Zoomed-in view of the matte black flask thermometer scale between 10 and 30 degrees Celsius with the blue liquid just above the 25 degree mark at about 25.5 degrees Celsius." />
+            </div>
+            <div class="evidence-body">
+              <div class="evidence-header">
+                <span class="flask-label"><span class="dot dark"></span> Dark (Black) Flask</span>
+                <span class="temp-readout is-hidden" id="reveal-black">??.? °C</span>
+              </div>
+              <div class="read-check-row">
+                <label for="guess-black" style="font-size:0.83rem; font-weight:600; color:var(--ink-secondary);">Your reading:</label>
+                <input id="guess-black" type="number" step="0.5" min="10" max="35" class="text-input" placeholder="e.g. 25.5" />
+                <span style="font-size:0.84rem; color:var(--ink-muted);">°C</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-check-black">Check</button>
+              </div>
+              <div id="black-read-feedback" class="q-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="temp-diff-banner" class="callout success" style="margin-top:1rem; display:none;">
+          <span class="callout-icon" aria-hidden="true">✓</span>
+          <span><strong>Key Finding:</strong> After just <strong>2 minutes 1.66 seconds</strong>, the dark black flask reached <strong>25.5°C</strong> while the shiny silver flask reached <strong>19.5°C</strong>. That is a <strong>6.0°C difference</strong>—the dark surface absorbed thermal radiation much faster!</span>
+        </div>
+      </div>
+
+      <!-- Key Vocabulary -->
+      <div class="card">
+        <div class="eyebrow">Science Word Bank</div>
+        <h3 class="card-title">Vocabulary to Know</h3>
+        <dl class="vocab-grid" style="margin:0.75rem 0 0;">
+          <div class="vocab-item">
+            <dt>Thermal Radiation</dt>
+            <dd>Transfer of heat energy by invisible infrared waves. It travels through air or even empty space.</dd>
+          </div>
+          <div class="vocab-item">
+            <dt>Absorb</dt>
+            <dd>To soak up energy. Dark, matte (dull) surfaces are strong absorbers of thermal radiation.</dd>
+          </div>
+          <div class="vocab-item">
+            <dt>Reflect</dt>
+            <dd>To bounce energy off a surface. Shiny, silver surfaces reflect most incoming radiation away.</dd>
+          </div>
+          <div class="vocab-item">
+            <dt>Controlled Variable (Fair Test)</dt>
+            <dd>Anything kept the exact same for both flasks—like distance from the bulb, height, and starting air volume.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="btn btn-secondary" data-goto="donow">&larr; Back: Do Now</button>
+        <button type="button" class="btn btn-dark" data-goto="worksheet">Next: Setup Worksheet &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 3: SCIENTIFIC SETUP WORKSHEET
+         =================================================================== -->
+    <section id="panel-worksheet" class="stage-panel" role="tabpanel" aria-labelledby="tab-worksheet">
+      <div class="worksheet-toolbar no-print">
+        <div>
+          <div class="eyebrow">Stage 3 &middot; Printable &amp; Interactive</div>
+          <h2 class="section-title" style="margin-bottom:0.15rem;">Scientific Setup Worksheet</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+          <span class="ws-score-pill" id="ws-score-pill">Score: 0 / 8</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-key">Show Answer Key</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-print-ws">Print Worksheet</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-check-ws">Check My Answers</button>
+        </div>
+      </div>
+
+      <article class="worksheet-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+          <div>
+            <h3 style="font-family:var(--font-display); font-size:1.55rem; margin:0;">Lab Investigation: Color &amp; Thermal Radiation</h3>
+            <p style="margin:0.15rem 0 0; font-size:0.88rem; color:var(--ink-muted);">Analyze the experimental setup shown in the classroom photos and answer every question carefully.</p>
+          </div>
+          <span class="meta-pill">6th Grade Science</span>
+        </div>
+
+        <div class="ws-meta-grid">
+          <div>
+            <label class="field-label" for="student-name">Student Name</label>
+            <input id="student-name" type="text" class="text-input" placeholder="First and Last Name" />
+          </div>
+          <div>
+            <label class="field-label" for="student-date">Date</label>
+            <input id="student-date" type="date" class="text-input" />
+          </div>
+          <div>
+            <label class="field-label" for="student-period">Class Period</label>
+            <input id="student-period" type="text" class="text-input" placeholder="e.g. 3rd" />
+          </div>
+        </div>
+
+        <!-- Part A -->
+        <div class="ws-part">
+          <div class="ws-part-header">
+            <h3>Part A &middot; Identifying Variables</h3>
+            <span>Questions 1–3</span>
+          </div>
+          <div id="ws-part-a"></div>
+        </div>
+
+        <!-- Part B -->
+        <div class="ws-part">
+          <div class="ws-part-header">
+            <h3>Part B &middot; Why Is the Apparatus Set Up This Way?</h3>
+            <span>Questions 4–6</span>
+          </div>
+          <div id="ws-part-b"></div>
+        </div>
+
+        <!-- Part C -->
+        <div class="ws-part">
+          <div class="ws-part-header">
+            <h3>Part C &middot; Reading Evidence From the Photos</h3>
+            <span>Questions 7–8</span>
+          </div>
+          <div id="ws-part-c"></div>
+        </div>
+
+        <!-- Part D -->
+        <div class="ws-part">
+          <div class="ws-part-header">
+            <h3>Part D &middot; Claim, Evidence, Reasoning (CER)</h3>
+            <span>Short Response</span>
+          </div>
+          <div class="cer-grid">
+            <div>
+              <label class="field-label" for="cer-claim"><span class="cer-badge c">C</span> Claim — Which flask absorbed thermal radiation faster?</label>
+              <textarea id="cer-claim" class="text-area" placeholder="State your answer clearly in one complete sentence..."></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="cer-evidence"><span class="cer-badge e">E</span> Evidence — What exact numbers from the thermometer photos and stop-clock support your claim?</label>
+              <textarea id="cer-evidence" class="text-area" placeholder="Include the time on the stop-clock and both temperatures in °C..."></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="cer-reasoning"><span class="cer-badge r">R</span> Reasoning — How does surface color explain the difference in temperature?</label>
+              <textarea id="cer-reasoning" class="text-area" placeholder="Use science words like absorb, reflect, and thermal radiation..."></textarea>
+            </div>
+          </div>
+          <div id="cer-key-box" class="callout info" style="margin-top:0.85rem; display:none;">
+            <span class="callout-icon" aria-hidden="true">i</span>
+            <div>
+              <strong>Sample Teacher CER:</strong><br />
+              <em>Claim:</em> The matte black (dark) flask absorbed thermal radiation much faster than the shiny silver flask.<br />
+              <em>Evidence:</em> At 02'01"66 on the stop-clock, the black flask thermometer read 25.5°C while the silver flask read 19.5°C—a 6.0°C difference.<br />
+              <em>Reasoning:</em> Dark matte surfaces are strong absorbers of infrared waves, converting radiant energy into thermal energy that warms the trapped air inside. Shiny silver surfaces reflect most radiation away instead.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="stage-footer">
+        <button type="button" class="btn btn-secondary" data-goto="lesson">&larr; Back: Main Lesson</button>
+        <button type="button" class="btn btn-dark" data-goto="plot">Next: Temp vs. Time Plot &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 4: TEMPERATURE VS TIME PLOT & SIMULATOR
+         =================================================================== -->
+    <section id="panel-plot" class="stage-panel" role="tabpanel" aria-labelledby="tab-plot">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Stage 4 &middot; Data Graphing Lab</div>
+          <h2 class="section-title">Temperature Elevation vs. Time</h2>
+          <p>Compare how the <strong>shiny silver flask</strong> and the <strong>dark-colored flask</strong> change over time (x-axis). Edit any cell in the table to plot your own class experiment!</p>
+        </div>
+      </div>
+
+      <div class="callout heat" style="margin-bottom:1.1rem;">
+        <span class="callout-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </span>
+        <div style="font-size:0.87rem;">
+          <strong>Photo-Verified Data Note:</strong> The highlighted points at <strong>t = 2 min</strong> (actual stop-clock <code>02'01"66</code>) come directly from your lab photos: <strong>Silver = 19.5°C</strong> and <strong>Dark = 25.5°C</strong>. Other minutes use a realistic heating curve starting at 18.0°C so students can see the full trend—and every row below is editable!
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="plot-controls-bar">
+        <div class="segmented" role="group" aria-label="Y-axis plot mode">
+          <button type="button" class="seg-btn is-active" id="mode-actual" data-plot-mode="actual">Actual Temp (°C)</button>
+          <button type="button" class="seg-btn" id="mode-delta" data-plot-mode="delta">Temp Elevation ΔT (°C)</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+          <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.82rem; font-weight:600; color:var(--ink-secondary); background:var(--bg-surface); border:1px solid var(--border); padding:0.36rem 0.65rem; border-radius:var(--radius-sm); cursor:pointer;">
+            <input type="checkbox" id="toggle-gap-area" checked style="accent-color:var(--heat);" />
+            Shade gap
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Export CSV</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-data">Reset Lab Data</button>
+        </div>
+      </div>
+
+      <!-- Live Summary KPIs -->
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label"><span class="dot dark"></span> Dark Flask Rise (ΔT)</div>
+          <div class="kpi-value" id="kpi-dark-rise">+0.0°C</div>
+          <div class="kpi-sub" id="kpi-dark-rate">0.00 °C/min avg</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span class="dot silver"></span> Silver Flask Rise (ΔT)</div>
+          <div class="kpi-value" id="kpi-silver-rise">+0.0°C</div>
+          <div class="kpi-sub" id="kpi-silver-rate">0.00 °C/min avg</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span class="dot heat"></span> Gap at 2 min (Photo)</div>
+          <div class="kpi-value" id="kpi-gap-2m">+6.0°C</div>
+          <div class="kpi-sub">Dark minus Silver</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span class="dot blue"></span> Max Gap Shown</div>
+          <div class="kpi-value" id="kpi-max-gap">+0.0°C</div>
+          <div class="kpi-sub" id="kpi-max-gap-time">at 10 min</div>
+        </div>
+      </div>
+
+      <!-- Plot + Animated Apparatus Simulator -->
+      <div class="plot-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="card-title" id="chart-title" style="margin:0;">Temperature (°C) vs. Time (minutes)</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-line dark"></span> Dark Flask</span>
+              <span class="legend-item"><span class="legend-line silver"></span> Silver Flask</span>
+              <span class="legend-item"><span class="legend-ring"></span> Lab Photo (2 min)</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap" id="chart-wrap">
+            <svg id="temp-chart-svg" viewBox="0 0 680 390" role="img" aria-label="Line graph plotting temperature against time for the shiny silver flask and matte black flask."></svg>
+            <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
+          </div>
+          <p style="margin:0.55rem 0 0; font-size:0.79rem; color:var(--ink-muted);">
+            Tip: Hover or tap any point on the graph to see exact values for both flasks and the temperature gap.
+          </p>
+        </div>
+
+        <!-- Animated Mini Simulator -->
+        <aside class="sim-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.2rem;">Interactive Replay</div>
+            <h3 class="card-title" style="margin:0; font-size:1.05rem;">Heating Simulator</h3>
+          </div>
+
+          <div class="sim-stage">
+            <div class="sim-clock" id="sim-clock">00' 00" 00</div>
+            <svg viewBox="0 0 300 170" id="sim-svg" role="img" aria-label="Animated simulation of the silver flask, central glowing bulb, and dark flask with live thermometer bars.">
+              <defs>
+                <radialGradient id="simBulbGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff0aa" stop-opacity="0.95" />
+                  <stop offset="55%" stop-color="#e8822a" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#e8822a" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Glow behind bulb -->
+              <circle id="sim-glow" cx="150" cy="108" r="56" fill="url(#simBulbGlow)" opacity="0.25" />
+
+              <!-- Bulb -->
+              <rect x="140" y="138" width="20" height="16" rx="3" fill="#5e656d" />
+              <circle id="sim-bulb-glass" cx="150" cy="112" r="21" fill="#dcd9ce" stroke="#a69d8a" stroke-width="1.6" />
+              <path id="sim-filament" d="M145 130 L145 113 Q148 106 150 113 Q152 106 155 113 L155 130" fill="none" stroke="#8a7459" stroke-width="1.8" />
+
+              <!-- Silver Flask -->
+              <path d="M58 68 L78 68 L80 92 L103 150 Q104 156 97 156 L39 156 Q32 156 33 150 L56 92 Z" fill="#c9d3dc" stroke="#8c9aa8" stroke-width="1.5" />
+              <rect x="55" y="57" width="26" height="12" rx="2.5" fill="#c76b48" />
+              <!-- Silver Thermometer -->
+              <rect x="65" y="12" width="6" height="47" rx="2.5" fill="#ffffff" stroke="#7d8690" stroke-width="1" />
+              <rect id="sim-therm-silver" x="66.5" y="42" width="3" height="16" rx="1" fill="#167ec4" />
+              <text id="sim-temp-silver" x="68" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e2328">18.0°</text>
+              <text x="68" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#f3eee6">SILVER</text>
+
+              <!-- Dark Flask -->
+              <path d="M222 68 L242 68 L244 92 L267 150 Q268 156 261 156 L203 156 Q196 156 197 150 L220 92 Z" fill="#1c2127" stroke="#4e5660" stroke-width="1.5" />
+              <rect x="219" y="57" width="26" height="12" rx="2.5" fill="#c76b48" />
+              <!-- Dark Thermometer -->
+              <rect x="229" y="12" width="6" height="47" rx="2.5" fill="#ffffff" stroke="#7d8690" stroke-width="1" />
+              <rect id="sim-therm-dark" x="230.5" y="42" width="3" height="16" rx="1" fill="#167ec4" />
+              <text id="sim-temp-dark" x="232" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#ffca94">18.0°</text>
+              <text x="232" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#f3eee6">DARK</text>
+            </svg>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.2rem;">
+              <span>Scrub time</span>
+              <span class="mono-num" id="sim-time-label">0.0 min</span>
+            </div>
+            <input type="range" id="sim-slider" class="sim-slider" min="0" max="10" step="0.1" value="2" aria-label="Simulation time in minutes" />
+          </div>
+
+          <div class="sim-buttons">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-sim-play" style="flex:1;">Play</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sim-2m" title="Jump to photo timestamp">02:00 Photo</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sim-reset">0:00</button>
+          </div>
+          <p id="sim-gap-caption" style="margin:0; font-size:0.83rem; color:var(--ink-secondary); background:var(--bg-subtle); border-radius:var(--radius-sm); padding:0.5rem 0.7rem;"></p>
+        </aside>
+      </div>
+
+      <!-- Editable Class Data Table -->
+      <div class="card" style="margin-top:1.25rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.15rem;">Editable Data Table</div>
+            <h3 class="card-title" style="margin:0;">Record &amp; Plot Your Temperatures</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-row">+ Add Time Row</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time (min)</th>
+                <th>Silver Flask (°C)</th>
+                <th>Dark Flask (°C)</th>
+                <th>Silver ΔT (°C)</th>
+                <th>Dark ΔT (°C)</th>
+                <th>Difference (Dark − Silver)</th>
+                <th>Source</th>
+                <th aria-label="Actions"></th>
+              </tr>
+            </thead>
+            <tbody id="data-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="btn btn-secondary" data-goto="worksheet">&larr; Back: Setup Worksheet</button>
+        <button type="button" class="btn btn-dark" data-goto="exit">Next: Exit Ticket &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 5: EXIT TICKET
+         =================================================================== -->
+    <section id="panel-exit" class="stage-panel" role="tabpanel" aria-labelledby="tab-exit">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Stage 5 &middot; Exit Ticket (3–5 min)</div>
+          <h2 class="section-title">Check What You Learned</h2>
+          <p>Answer these 4 quick questions and reflect on how your thinking changed from your Do Now prediction.</p>
+        </div>
+        <span class="ws-score-pill" id="exit-score-pill">Exit Score: 0 / 4</span>
+      </div>
+
+      <!-- Prediction Comparison Card -->
+      <div id="prediction-review-card" class="callout info" style="margin-bottom:1.25rem;">
+        <span class="callout-icon" aria-hidden="true">i</span>
+        <span id="prediction-review-text">Head back to <strong>Stage 1 (Do Now)</strong> to lock in a prediction, or complete the exit ticket below!</span>
+      </div>
+
+      <div class="card">
+        <div id="exit-questions-container"></div>
+
+        <div style="margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--border);">
+          <label class="field-label" for="exit-reflection">One takeaway: In your own words, why do engineers paint solar water heaters black and rescue blankets silver?</label>
+          <textarea id="exit-reflection" class="text-area" placeholder="Write 1–2 sentences using the words absorb, reflect, and thermal radiation..."></textarea>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <div class="field-label">How confident do you feel about today's lesson?</div>
+          <div class="confidence-row" role="radiogroup" aria-label="Confidence self-rating">
+            <button type="button" class="conf-btn" data-conf="1">1 — Still practicing</button>
+            <button type="button" class="conf-btn" data-conf="2">2 — Getting it</button>
+            <button type="button" class="conf-btn" data-conf="3">3 — Got it!</button>
+            <button type="button" class="conf-btn" data-conf="4">4 — Could teach a friend</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1.25rem;">
+          <button type="button" class="btn btn-primary" id="btn-submit-exit">Submit Exit Ticket</button>
+          <button type="button" class="btn btn-secondary" id="btn-copy-summary">Copy Summary to Turn In</button>
+        </div>
+      </div>
+
+      <!-- Completion Summary Banner -->
+      <div class="summary-card" style="margin-top:1.35rem;">
+        <div class="eyebrow" style="color:#ffba7a;">Lab Completion Report</div>
+        <h3 id="summary-heading">Great work, Scientist!</h3>
+        <p style="margin:0; font-size:0.9rem; color:#c8ced6;" id="summary-sub">Complete all 5 stages above to generate your full turn-in summary.</p>
+
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span>Do Now Prediction</span>
+            <strong id="sum-pred">Not set</strong>
+          </div>
+          <div class="summary-stat">
+            <span>Worksheet Score</span>
+            <strong id="sum-ws">0 / 8</strong>
+          </div>
+          <div class="summary-stat">
+            <span>Exit Ticket Score</span>
+            <strong id="sum-exit">0 / 4</strong>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-print-exit" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);">Print Report</button>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="btn btn-secondary" data-goto="plot">&larr; Back: Temp vs. Time Plot</button>
+        <button type="button" class="btn btn-primary" data-goto="donow">Return to Beginning</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Thermal Radiation Lab &middot; Grade 6 Interactive Science Investigation</span>
+    <span id="footer-readings">Stop-clock photo time: <strong>02'01"66</strong> &middot; Explore Stage 2 to reveal readings</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
